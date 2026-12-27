@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function admin() {
+      return signedIn() && request.auth.token.email_verified
+        && request.auth.token.email == 'rahidahmedrokon60@gmail.com';
+    }
+    match /accounts/{id} {
+      allow read: if admin() || (signedIn() && resource.data.owner == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.owner == request.auth.uid
+        && request.resource.data.balance == 0;
+      allow update: if admin() || (signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['balance'])
+        && ((resource.data.owner == request.auth.uid
+              && request.resource.data.balance >= (resource.data.type == 'Current' ? -5000 : 0))
+            || request.resource.data.balance > resource.data.balance));
+    }
+    match /directory/{id} {
+      allow get: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+    }
+    match /transactions/{id} {
+      allow read: if admin() || (signedIn() && request.auth.uid in resource.data.uids);
+      allow create: if admin() || (signedIn() && request.auth.uid in request.resource.data.uids);
+    }
+  }
+}

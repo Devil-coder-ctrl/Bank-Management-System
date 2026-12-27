@@ -1,0 +1,297 @@
+:root {
+  --bg: #eef2f1;
+  --card: #fff;
+  --ink: #14302b;
+  --line: #c9d6d3;
+  --main: #0f5c4d;
+  --gold: #c9972b;
+}
+body.dark {
+  --bg: #0f1c1a;
+  --card: #172825;
+  --ink: #e4efec;
+  --line: #2e4742;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  font-family: Verdana, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  transition: background 0.4s;
+}
+header {
+  background: linear-gradient(110deg, #0f5c4d, #14806a, #0f5c4d);
+  background-size: 200% 100%;
+  animation: flow 8s ease-in-out infinite;
+  color: #fff;
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 5px solid var(--gold);
+}
+h1 {
+  font:
+    700 22px Georgia,
+    serif;
+  margin: 0;
+}
+h2 {
+  font:
+    700 17px Georgia,
+    serif;
+  margin: 0 0 10px;
+}
+main,
+#msg {
+  max-width: 1000px;
+  margin: 12px auto;
+  padding: 0 16px;
+}
+#msg {
+  min-height: 20px;
+  font-weight: 700;
+}
+.grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+  animation: rise 0.5s ease both;
+}
+#auth {
+  max-width: 380px;
+  margin: 30px auto;
+}
+input,
+select,
+button {
+  width: 100%;
+  padding: 9px;
+  margin: 4px 0;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font: inherit;
+  background: var(--card);
+  color: var(--ink);
+}
+button {
+  background: var(--main);
+  color: #fff;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    filter 0.15s;
+}
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.2);
+}
+button:active {
+  transform: scale(0.97);
+}
+header button {
+  width: auto;
+  border-color: #fff;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+td,
+th {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+}
+tbody tr {
+  animation: rise 0.4s ease both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes flow {
+  50% {
+    background-position: 100% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* moving background */
+body {
+  min-height: 100vh;
+}
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  width: 45vmax;
+  height: 45vmax;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.35;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+body::before {
+  background: #1fbf9a;
+  top: -10vmax;
+  left: -10vmax;
+}
+body::after {
+  background: #e0ad3a;
+  bottom: -15vmax;
+  right: -10vmax;
+  animation-delay: -7s;
+}
+
+/* login page */
+#auth {
+  max-width: 880px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  border: 0;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 30px 70px #0004;
+  animation: pop 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+.hero {
+  padding: 36px;
+  color: #fff;
+  background: linear-gradient(135deg, #06382f, #0f7a63, #0b4a5c);
+  background-size: 300% 300%;
+  animation: flow 7s ease infinite;
+}
+.hero h2 {
+  font-size: 30px;
+}
+.form {
+  padding: 36px;
+}
+.form > * {
+  animation: rise 0.6s ease both;
+}
+.form > :nth-child(2) {
+  animation-delay: 0.1s;
+}
+.form > :nth-child(3) {
+  animation-delay: 0.2s;
+}
+.form > :nth-child(4) {
+  animation-delay: 0.3s;
+}
+.form > :nth-child(5) {
+  animation-delay: 0.4s;
+}
+.form > :nth-child(n + 6) {
+  animation-delay: 0.5s;
+}
+.or {
+  text-align: center;
+  opacity: 0.6;
+  margin: 8px;
+}
+
+/* floating bank card */
+.bankcard {
+  margin-top: 30px;
+  padding: 22px;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #f4d27a, #c9972b);
+  color: #2b2105;
+  box-shadow: 0 20px 40px #0006;
+  animation: float 5s ease-in-out infinite;
+}
+.bankcard p {
+  font: 700 20px monospace;
+  letter-spacing: 2px;
+}
+.chip {
+  display: block;
+  width: 42px;
+  height: 30px;
+  border-radius: 6px;
+  background: #fff8;
+}
+
+/* inputs, buttons, dashboard */
+input,
+select,
+button {
+  border-radius: 12px;
+  padding: 12px;
+}
+input:focus,
+select:focus {
+  outline: 3px solid #1fbf9a66;
+  transform: scale(1.02);
+  transition: 0.2s;
+}
+button {
+  background: linear-gradient(90deg, #0f5c4d, #18a383, #0f5c4d);
+  background-size: 200% 100%;
+}
+button:hover {
+  background-position: 100% 0;
+  box-shadow: 0 8px 20px #0f5c4d66;
+}
+section:not(#auth) {
+  border-radius: 18px;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+section:not(#auth):hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px #0002;
+}
+
+@keyframes drift {
+  to {
+    transform: translate(18vw, 14vh) scale(1.3);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85) translateY(40px);
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-14px) rotate(-3deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

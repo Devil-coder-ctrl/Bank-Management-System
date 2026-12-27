@@ -30,7 +30,7 @@ HTML, CSS, JavaScript, Firebase Authentication, Cloud Firestore
 npx serve -l 5500
 ```
 
-Open `http://localhost:5500`
+Live demo:(https://bank-system-4422.web.app)
 
 ## Note
 

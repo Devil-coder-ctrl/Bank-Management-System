@@ -20,10 +20,34 @@ body.dark {
 }
 body {
   margin: 0;
+  min-height: 100vh;
   font-family: Verdana, sans-serif;
   background: var(--bg);
   color: var(--ink);
   transition: background 0.4s;
+}
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  width: 45vmax;
+  height: 45vmax;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.35;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+body::before {
+  background: #1fbf9a;
+  top: -10vmax;
+  left: -10vmax;
+}
+body::after {
+  background: #e0ad3a;
+  bottom: -15vmax;
+  right: -10vmax;
+  animation-delay: -7s;
 }
 header {
   background: linear-gradient(110deg, #0f5c4d, #14806a, #0f5c4d);
@@ -68,39 +92,48 @@ main,
 section {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 18px;
   padding: 16px;
   margin-bottom: 16px;
   overflow-x: auto;
   animation: rise 0.5s ease both;
 }
-#auth {
-  max-width: 380px;
-  margin: 30px auto;
+section:not(#auth) {
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+section:not(#auth):hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px #0002;
 }
 input,
 select,
 button {
   width: 100%;
-  padding: 9px;
+  padding: 12px;
   margin: 4px 0;
   border: 1px solid var(--line);
-  border-radius: 5px;
+  border-radius: 12px;
   font: inherit;
   background: var(--card);
   color: var(--ink);
 }
+input:focus,
+select:focus {
+  outline: 3px solid #1fbf9a66;
+}
 button {
-  background: var(--main);
+  background: linear-gradient(90deg, #0f5c4d, #18a383, #0f5c4d);
+  background-size: 200% 100%;
   color: #fff;
   cursor: pointer;
-  transition:
-    transform 0.15s,
-    filter 0.15s;
+  transition: 0.3s;
 }
 button:hover {
+  background-position: 100% 0;
   transform: translateY(-2px);
-  filter: brightness(1.2);
+  box-shadow: 0 8px 20px #0f5c4d66;
 }
 button:active {
   transform: scale(0.97);
@@ -123,54 +156,11 @@ th {
 tbody tr {
   animation: rise 0.4s ease both;
 }
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-}
-@keyframes flow {
-  50% {
-    background-position: 100% 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
-  }
-}
-/* moving background */
-body {
-  min-height: 100vh;
-}
-body::before,
-body::after {
-  content: "";
-  position: fixed;
-  z-index: -1;
-  width: 45vmax;
-  height: 45vmax;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.35;
-  animation: drift 14s ease-in-out infinite alternate;
-}
-body::before {
-  background: #1fbf9a;
-  top: -10vmax;
-  left: -10vmax;
-}
-body::after {
-  background: #e0ad3a;
-  bottom: -15vmax;
-  right: -10vmax;
-  animation-delay: -7s;
-}
 
 /* login page */
 #auth {
   max-width: 880px;
+  margin: 30px auto;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -216,8 +206,6 @@ body::after {
   opacity: 0.6;
   margin: 8px;
 }
-
-/* floating bank card */
 .bankcard {
   margin-top: 30px;
   padding: 22px;
@@ -239,38 +227,17 @@ body::after {
   background: #fff8;
 }
 
-/* inputs, buttons, dashboard */
-input,
-select,
-button {
-  border-radius: 12px;
-  padding: 12px;
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
 }
-input:focus,
-select:focus {
-  outline: 3px solid #1fbf9a66;
-  transform: scale(1.02);
-  transition: 0.2s;
+@keyframes flow {
+  50% {
+    background-position: 100% 0;
+  }
 }
-button {
-  background: linear-gradient(90deg, #0f5c4d, #18a383, #0f5c4d);
-  background-size: 200% 100%;
-}
-button:hover {
-  background-position: 100% 0;
-  box-shadow: 0 8px 20px #0f5c4d66;
-}
-section:not(#auth) {
-  border-radius: 18px;
-  transition:
-    transform 0.25s,
-    box-shadow 0.25s;
-}
-section:not(#auth):hover {
-  transform: translateY(-5px);
-  box-shadow: 0 18px 40px #0002;
-}
-
 @keyframes drift {
   to {
     transform: translate(18vw, 14vh) scale(1.3);
